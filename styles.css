@@ -1,0 +1,504 @@
+/* ==================== VARIÁVEIS GLOBAIS ==================== */
+:root {
+  /* Cores */
+  --cor-primaria: #007bff;
+  --cor-secundaria: #6c757d;
+  --cor-sucesso: #28a745;
+  --cor-perigo: #dc3545;
+  --cor-aviso: #ffc107;
+  --cor-info: #17a2b8;
+
+  /* Tipografia */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-base: 1rem;
+  --line-height-base: 1.6;
+
+  /* Tamanhos de fonte */
+  --font-size-h1: 2.5rem;
+  --font-size-h2: 2rem;
+  --font-size-h3: 1.75rem;
+  --font-size-h4: 1.5rem;
+  --font-size-h5: 1.25rem;
+  --font-size-h6: 1rem;
+
+  /* Pesos de fonte */
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+
+  /* Espaçamentos */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Cores de texto */
+  --text-dark: #333333;
+  --text-light: #666666;
+  --text-muted: #999999;
+  --bg-light: #f9f9f9;
+  --bg-lighter: #f5f5f5;
+  --border-color: #ddd;
+}
+
+/* ==================== RESET E ESTILOS BASE ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: light-dark(var(--text-dark), #ddd);
+  background-color: light-dark(#fff, #1a1a1a);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ==================== TIPOGRAFIA ==================== */
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  margin: 0.5em 0;
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semibold);
+  margin: 0.6em 0;
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  margin: 0.7em 0;
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  margin: 0.8em 0;
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+h5 {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-semibold);
+  margin: 0.9em 0;
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+h6 {
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-semibold);
+  margin: 1em 0;
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+p {
+  font-size: var(--font-size-base);
+  margin: 1em 0;
+  color: light-dark(var(--text-light), #ccc);
+}
+
+a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* ==================== BOTÕES ==================== */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  transition: all 0.2s;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--cor-secundaria);
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.btn-success {
+  background-color: var(--cor-sucesso);
+  color: #fff;
+}
+
+.btn-success:hover {
+  background-color: #1e7e34;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn-danger {
+  background-color: var(--cor-perigo);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background-color: #bd2130;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.btn-warning {
+  background-color: var(--cor-aviso);
+  color: var(--text-dark);
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.btn-info {
+  background-color: var(--cor-info);
+  color: #fff;
+}
+
+.btn-info:hover {
+  background-color: #117a8b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==================== LAYOUT E COMPONENTES ==================== */
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: light-dark(var(--bg-light), #1a1a1a);
+  border-radius: 6px;
+  border-top: 3px solid var(--cor-primaria);
+}
+
+.nav-buttons a {
+  padding: 10px 20px;
+  border: 1px solid light-dark(var(--border-color), #333);
+  border-radius: 4px;
+  background: light-dark(#fff, #2d2d2d);
+  color: light-dark(var(--text-dark), #fff);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: var(--font-weight-medium);
+  display: inline-block;
+}
+
+.nav-buttons a:hover {
+  background: var(--cor-primaria);
+  color: #fff;
+  border-color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+.nav-buttons .ex-counter {
+  font-weight: var(--font-weight-medium);
+  color: light-dark(var(--text-muted), #999);
+}
+
+/* ==================== CARDS E CONTAINERS ==================== */
+.card {
+  background-color: light-dark(#fff, #1e1e1e);
+  border: 1px solid light-dark(var(--border-color), #444);
+  border-radius: 8px;
+  padding: var(--spacing-lg);
+  box-shadow: 0 2px 4px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
+  transition: all 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5));
+  transform: translateY(-4px);
+}
+
+.info-box {
+  padding: var(--spacing-md);
+  background-color: light-dark(var(--bg-lighter), #2d2d2d);
+  border-radius: 4px;
+  border-left: 4px solid var(--cor-primaria);
+  margin: var(--spacing-md) 0;
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+.alert {
+  padding: var(--spacing-md);
+  border-radius: 4px;
+  margin: var(--spacing-md) 0;
+  border-left: 4px solid;
+}
+
+.alert-success {
+  background-color: light-dark(#d4edda, #1a3f2a);
+  border-color: var(--cor-sucesso);
+  color: light-dark(#155724, #5dd98f);
+}
+
+.alert-danger {
+  background-color: light-dark(#f8d7da, #3f1a1a);
+  border-color: var(--cor-perigo);
+  color: light-dark(#721c24, #f57c7c);
+}
+
+.alert-warning {
+  background-color: light-dark(#fff3cd, #3f3a1a);
+  border-color: var(--cor-aviso);
+  color: light-dark(#856404, #ffd966);
+}
+
+.alert-info {
+  background-color: light-dark(#d1ecf1, #1a3a3f);
+  border-color: var(--cor-info);
+  color: light-dark(#0c5460, #5dcddb);
+}
+
+/* ==================== TABELAS ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: light-dark(#fff, #1e1e1e);
+  margin: var(--spacing-md) 0;
+}
+
+table th {
+  background-color: var(--cor-primaria);
+  color: #fff;
+  padding: var(--spacing-md);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  transition: all 0.3s;
+}
+
+table th:hover {
+  background-color: #0056b3;
+}
+
+table td {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid light-dark(var(--border-color), #444);
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+table tr:hover {
+  background-color: light-dark(var(--bg-lighter), #2d2d2d);
+}
+
+/* ==================== FORMULÁRIOS ==================== */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid light-dark(var(--border-color), #444);
+  border-radius: 4px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  transition: all 0.3s;
+  box-sizing: border-box;
+  background-color: light-dark(#fff, #2d2d2d);
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: var(--font-weight-medium);
+  color: light-dark(var(--text-dark), #ddd);
+}
+
+/* ==================== RESPONSIVIDADE GERAL ==================== */
+@media (max-width: 768px) {
+  .wrap {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-buttons a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    padding: 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* ==================== ESTILOS ESPECÍFICOS PARA LOGIN ==================== */
+
+/* 1. Layout Base (Centralização Vertical) */
+.login-body {
+    /* Ocupa a altura total da viewport e centraliza o conteúdo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Usa a cor de fundo cinza clara para o corpo, destacando o cartão */
+    background-color: light-dark(var(--bg-lighter), #1a1a1a);
+    padding: var(--spacing-md);
+}
+
+/* 2. Container do Formulário de Login (Card) */
+.login-container {
+    /* Limita a largura do formulário */
+    max-width: 400px;
+    width: 100%;
+    /* Reutiliza o estilo .card, mas com padding e um toque de cor extra */
+    padding: var(--spacing-xl) 3rem; /* Mais padding horizontal */
+    border-top: 5px solid var(--cor-primaria); /* Destaque primário no topo */
+    box-shadow: 0 10px 25px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5)); /* Sombra mais marcada */
+    transform: none; /* Remove o transform do hover do .card para evitar movimento desnecessário */
+}
+
+/* 3. Ajustes de Tipografia e Form */
+.login-container h3 {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    color: var(--cor-primaria);
+    font-size: var(--font-size-h3);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* 4. Links de Opções (Lembrar/Esqueceu) */
+.login-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--spacing-md);
+    font-size: 0.9rem;
+}
+
+.login-links label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: var(--font-weight-normal);
+}
+
+.login-links input[type="checkbox"] {
+    width: auto;
+    margin-right: var(--spacing-sm);
+}
+
+/* 5. Botão de Submissão */
+.login-btn-container {
+    margin-top: var(--spacing-2xl);
+}
+
+/* 6. Link de Registo */
+.login-container p {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    font-size: var(--font-size-base);
+}
+
+/* 7. Responsividade Específica do Login */
+@media (max-width: 480px) {
+    .login-container {
+        padding: var(--spacing-lg);
+        box-shadow: none; /* Remover sombra em dispositivos muito pequenos para visual limpo */
+    }
+    .login-container h3 {
+        margin-bottom: var(--spacing-xl);
+    }
+}
